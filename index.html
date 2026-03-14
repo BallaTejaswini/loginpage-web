@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f0ede6;
+      --card: #ffffff;
+      --ink: #1a1a2e;
+      --muted: #7a7a8c;
+      --accent: #2d6a4f;
+      --accent-light: #52b788;
+      --border: #ddd8ce;
+      --shadow: rgba(45, 106, 79, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(82,183,136,0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(45,106,79,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .dots {
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, #c8c0b0 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .wrapper {
+      display: flex;
+      width: 900px;
+      min-height: 540px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.12), 0 0 0 1px rgba(255,255,255,0.6);
+      animation: rise 0.7s cubic-bezier(0.22,1,0.36,1) both;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-left {
+      flex: 1;
+      background: linear-gradient(160deg, #1a3a2e 0%, #2d6a4f 60%, #40916c 100%);
+      padding: 52px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel-left::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .panel-left::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .school-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: rise 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .badge-icon {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .school-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: #fff;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .school-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .panel-hero { animation: rise 0.7s 0.2s cubic-bezier(0.22,1,0.36,1) both; }
+
+    .panel-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .panel-hero h1 em { font-style: italic; color: #95d5b2; }
+
+    .panel-hero p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 28px;
+      animation: rise 0.7s 0.3s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: #95d5b2;
+      font-weight: 600;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.5px;
+    }
+
+    .panel-right {
+      width: 420px;
+      background: var(--card);
+      padding: 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-header {
+      margin-bottom: 36px;
+      animation: rise 0.7s 0.15s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .form-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .form-header p { font-size: 13.5px; color: var(--muted); }
+
+    .form-group {
+      margin-bottom: 20px;
+      animation: rise 0.7s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .form-group:nth-child(1) { animation-delay: 0.2s; }
+    .form-group:nth-child(2) { animation-delay: 0.25s; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .input-wrap { position: relative; }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      height: 48px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 0 14px 0 42px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #faf9f7;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+    }
+
+    input::placeholder { color: #b0aaa0; }
+
+    .row-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .remember input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer; padding: 0;
+    }
+
+    .forgot {
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+
+    .forgot:hover { opacity: 0.7; }
+
+    .btn-login {
+      width: 100%;
+      height: 50px;
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 6px 24px rgba(45,106,79,0.3);
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(45,106,79,0.4);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .divider span { font-size: 12px; color: var(--border); }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .btn-google {
+      width: 100%;
+      height: 46px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-google:hover {
+      background: #faf9f7;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .signup-prompt {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    .signup-prompt a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .signup-prompt a:hover { text-decoration: underline; }
+
+    @media (max-width: 700px) {
+      .wrapper { flex-direction: column; width: 95vw; }
+      .panel-left { padding: 36px 32px; min-height: 200px; }
+      .panel-right { width: 100%; padding: 36px 32px; }
+      .panel-hero h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dots"></div>
+
+<div class="wrapper">
+  <div class="panel-left">
+    <div class="school-badge">
+      <div class="badge-icon">🎓</div>
+      <div>
+        <div class="school-name">Greenfield Academy</div>
+        <div class="school-sub">Student Portal</div>
+      </div>
+    </div>
+    <div class="panel-hero">
+      <h1>Welcome <br/><em>back,</em><br/>Scholar.</h1>
+      <p>Access your courses, grades, assignments, and campus resources all in one place.</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">4.2K</div>
+        <div class="stat-label">Students</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">180+</div>
+        <div class="stat-label">Courses</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-right">
+    <div class="form-header">
+      <h2>Sign In</h2>
+      <p>Enter your student credentials to continue</p>
+    </div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="student-id">Student ID</label>
+        <div class="input-wrap">
+          <span class="input-icon">🪪</span>
+          <input type="text" id="student-id" placeholder="e.g. STU-2024-001"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="password" placeholder="Enter your password"/>
+        </div>
+      </div>
+      <div class="row-options">
+        <label class="remember">
+          <input type="checkbox"/> Remember me
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn-login">Sign In to Portal</button>
+    </form>
+    <div class="divider"><span>or</span></div>
+    <button class="btn-google">
+      <span>🌐</span> Continue with School Google Account
+    </button>
+    <div class="signup-prompt">
+      New student? <a href="#">Request access here</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  function handleLogin(e) {
+    e.preventDefault();
+    const id = document.getElementById('student-id').value.trim();
+    const pw = document.getElementById('password').value.trim();
+    const btn = document.querySelector('.btn-login');
+    if (!id || !pw) {
+      btn.textContent = '⚠ Please fill all fields';
+      btn.style.background = 'linear-gradient(135deg, #c0392b, #e74c3c)';
+      setTimeout(() => { btn.textContent = 'Sign In to Portal'; btn.style.background = ''; }, 2000);
+      return;
+    }
+    btn.textContent = 'Signing in…';
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = '✓ Welcome back!'; btn.style.background = 'linear-gradient(135deg, #1a5c3a, #2d6a4f)'; }, 1200);
+  }
+</script>
+</body>
+</html>
